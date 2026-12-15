@@ -38,8 +38,8 @@ NutriQuant-DB/
 
 ## 3. Ready-to-Run Demo Samples
 
-For immediate testing of the live interactive demo (`https://fanzhaorui744.github.io/NutriQuant-DB/`), local HTML web demo (`python demo_app.py`), and CLI demo (`python main.py`), **4 curated sample images** and their ground-truth weights are included directly in:
-- `data/test_images/` (4 curated samples)
+For immediate testing of the live interactive demo (`https://fanzhaorui744.github.io/NutriQuant-DB/`), local HTML web demo (`python demo_app.py`), and CLI demo (`python main.py`), **4 sample images** and their ground-truth weights are included directly in:
+- `data/test_images/` (4 included samples)
 - `data/ground_truth.csv` (11 component rows for the 4 samples)
 
 ---

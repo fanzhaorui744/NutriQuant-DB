@@ -1,9 +1,6 @@
 # NutriQuant & NutriQuant-DB
 
-[![Live Interactive Demo](https://img.shields.io/badge/%E2%96%B6%20Live%206--Stage%20Demo-Open%20Project%20Page-2563eb?style=for-the-badge)](https://fanzhaorui744.github.io/NutriQuant-DB/)
-[![FSHW 2026](https://img.shields.io/badge/FSHW%202026-SCI%20Q1%20Top%20(IF%207.3)-10b981?style=for-the-badge)](#citation)
-[![Dataset](https://img.shields.io/badge/NutriQuant--DB-786%20Imgs%20%C2%B7%202%2C094%20Instances-0891b2?style=for-the-badge)](#full-image-dataset-access-restricted-google-drive--password-protected-zip)
-[![Author Homepage](https://img.shields.io/badge/Author-Zhaorui%20Fan-0f172a?style=for-the-badge)](https://fanzhaorui744.github.io/)
+[Live 6-Stage Demo](https://fanzhaorui744.github.io/NutriQuant-DB/) · [Dataset Card](DATASET.md) · [Citation](#citation) · [Author Homepage](https://fanzhaorui744.github.io/)
 
 Official implementation, dataset documentation, and interactive step-by-step project page for our ***Food Science and Human Wellness*** (**SCI Q1, CAS Q1 Top, IF 7.3**, Accepted Dec. 2026) paper:
 
@@ -15,12 +12,12 @@ Official implementation, dataset documentation, and interactive step-by-step pro
 NutriQuant estimates per-component food **volume (cm³), mass (g), and estimated energy (kcal)** from a single RGB cafeteria photograph without a depth camera or hosted cloud GPU.
 
 ```text
-RGB Photo ──▶ [1] Perspective & Scale (px/cm)
-          ──▶ [2] CLAHE + SAM 2 Instance Segmentation
-          ──▶ [3] ResNet50 Category Recognition (10 classes, gate p >= 0.70)
-          ──▶ [4] Depth Anything V2 Monocular Depth & Height Calibration
-          ──▶ [5] Data-Knowledge-Driven Adaptive Fusion (DKDF: V_geo + V_depth)
-          ──▶ [6] Cooked-Food Density & USDA SR28 Energy Output
+RGB Photo -> [1] Perspective & Scale (px/cm)
+          -> [2] CLAHE + SAM 2 Instance Segmentation
+          -> [3] ResNet50 Category Recognition (10 classes, gate p >= 0.70)
+          -> [4] Depth Anything V2 Monocular Depth & Height Calibration
+          -> [5] Data-Knowledge-Driven Adaptive Fusion (DKDF: V_geo + V_depth)
+          -> [6] Cooked-Food Density & USDA SR28 Energy Output
 ```
 
 ---
@@ -34,7 +31,7 @@ RGB Photo ──▶ [1] Perspective & Scale (px/cm)
 
 ---
 
-## Key Quantitative Results
+## Main Results
 
 | Evaluation Benchmark / Component | Cohort / Setting | Metric | Result |
 | :--- | :--- | :--- | :---: |
@@ -95,7 +92,7 @@ Then install the remaining dependencies:
 pip install -r requirements_demo.txt
 ```
 
-*(No extra web framework is needed — `demo_app.py` uses Python's built-in `http.server`.)*
+*(No extra web framework is needed; `demo_app.py` uses Python's built-in `http.server`.)*
 
 ---
 
@@ -142,7 +139,7 @@ python demo_app.py
 ```
 
 Then open **`http://127.0.0.1:7860`** in your browser:
-1. **Upload your own meal photo** (drag & drop JPG/PNG) **or select one of the 4 curated real samples**.
+1. **Upload your own meal photo** (drag & drop JPG/PNG) **or select one of the 4 included samples**.
 2. Click **`Run 6-Stage Pipeline ->`**.
 3. Click **`Next Step ->`** (or **`Auto Play`**) to step dynamically from **Input → Scale → SAM 2 Masks → ResNet50 Labels → Depth Anything V2 Heatmap → DKDF Fusion → Mass & Energy**.
 
@@ -165,7 +162,7 @@ The complete **NutriQuant-DB** image dataset (**786 cafeteria images**, **2,094 
 1. Click the Google Drive link above and submit a **Request access** request (or email `fanzhaorui744@gmail.com` / the corresponding author in the manuscript) stating your **name, institution, and academic research purpose**.
 2. Once approved, download `NutriQuant-DB_images_protected.zip` and use the decryption password provided upon approval to extract the archive.
 
-*(4 curated demo sample images are included in `data/test_images/` so the interactive demo works immediately after cloning.)*
+*(4 demo sample images are included in `data/test_images/` so the interactive demo works immediately after cloning.)*
 
 ---
 
@@ -189,7 +186,7 @@ The complete **NutriQuant-DB** image dataset (**786 cafeteria images**, **2,094 
 |- checkpoints/                    # SAM 2 & Depth Anything V2 weights (Git LFS)
 |- models/rf_regressors/           # Per-category RF shape calibrators (Git LFS)
 |- result/                         # Fine-tuned 10-class ResNet50 weights & class list
-|- data/test_images/               # 4 curated real cafeteria samples for demo
+|- data/test_images/               # 4 sample cafeteria photos for demo
 |- data/ground_truth.csv           # Electronic-scale ground truth for the 4 demo samples
 |- dataset/                        # Google Drive access link for the full 786-image dataset
 |- assets/demo_walkthrough.gif     # Animated 6-stage walkthrough preview
