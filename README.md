@@ -1,11 +1,16 @@
 # NutriQuant & NutriQuant-DB
 
-[![Live Interactive Demo](https://img.shields.io/badge/%E2%96%B6%20Launch%20Live%20Interactive%20Demo-Click%20Here-2563eb?style=for-the-badge)](https://fanzhaorui744.github.io/NutriQuant-DB/)
-[![Dataset Access](https://img.shields.io/badge/NutriQuant--DB-Google%20Drive%20(Restricted)-10b981?style=for-the-badge)](https://drive.google.com/file/d/1uRg9CPDsKoWgD67H2SViRSOsQahn2OAR/view?usp=sharing)
+[![Live Interactive Demo](https://img.shields.io/badge/%E2%96%B6%20Live%206--Stage%20Demo-Open%20Project%20Page-2563eb?style=for-the-badge)](https://fanzhaorui744.github.io/NutriQuant-DB/)
+[![FSHW 2026](https://img.shields.io/badge/FSHW%202026-SCI%20Q1%20Top%20(IF%207.3)-10b981?style=for-the-badge)](#citation)
+[![Dataset](https://img.shields.io/badge/NutriQuant--DB-786%20Imgs%20%C2%B7%202%2C094%20Instances-0891b2?style=for-the-badge)](#full-image-dataset-access-restricted-google-drive--password-protected-zip)
+[![Author Homepage](https://img.shields.io/badge/Author-Zhaorui%20Fan-0f172a?style=for-the-badge)](https://fanzhaorui744.github.io/)
 
-Official implementation and interactive step-by-step demo for **NutriQuant**:
+Official implementation, dataset documentation, and interactive step-by-step project page for our ***Food Science and Human Wellness*** (**SCI Q1, CAS Q1 Top, IF 7.3**, Accepted Dec. 2026) paper:
 
-> **Single-Image Smartphone Quantification of Canteen Meal Portions and Estimated Energy Intake**
+> **Quantification of Canteen Meal Portions and Estimated Energy Intake Using a Single Image**
+>
+> **Zhaorui Fan**, Junxuan Qi, Liwen Wang, Ting Wu, Qianhong Ye, Zhe Jin, Guoxun Chen*, and Xingbo Dong
+> *Anhui University & Huazhong Agricultural University* (`*` denotes corresponding author)
 
 NutriQuant estimates per-component food **volume (cm³), mass (g), and estimated energy (kcal)** from a single RGB cafeteria photograph without a depth camera or hosted cloud GPU.
 
@@ -26,6 +31,18 @@ RGB Photo ──▶ [1] Perspective & Scale (px/cm)
 - **Upload Your Own Photos Locally:** Run `python demo_app.py` on your own machine (see Steps 1–3 below).
 
 ![NutriQuant Interactive 6-Stage Step-by-Step Walkthrough](assets/demo_walkthrough.gif)
+
+---
+
+## Key Quantitative Results
+
+| Evaluation Benchmark / Component | Cohort / Setting | Metric | Result |
+| :--- | :--- | :--- | :---: |
+| **Food Recognition (ResNet50)** | 407 held-out crops (10 cooked-food classes) | Top-1 Accuracy / Macro-F1 | **97.54% / 97.46%** |
+| **Mass Estimation (DKDF Fusion)** | High Confidence Subset (943 instances) | MAPE ↓ (vs. Depth 19.02%, Geo 23.26%, Equal 19.32%) | **16.75%** |
+| **Cross-Regional Generalization** | Unseen cafeteria cohort (242 instances) | Weighted MAPE ↓ | **18.93%** |
+| **Non-Trivial Portion Subset** | Portions ≥ 2.0 g | MAPE ↓ (*p* = 0.008 for MAE) | **17.05%** |
+| **Dataset & Density Library** | NutriQuant-DB + Empirical Cooked-Food Densities | Annotated Images / Instances / Density Samples | **786 / 2,094 / 70** |
 
 ---
 
@@ -185,10 +202,11 @@ The complete **NutriQuant-DB** image dataset (**786 cafeteria images**, **2,094 
 ## Citation
 
 ```bibtex
-@article{nutriquant2026,
-  title   = {Single-Image Smartphone Quantification of Canteen Meal Portions and Estimated Energy Intake},
-  author  = {Fan, Zhaorui and others},
+@article{fan2026nutriquant,
+  title   = {Quantification of Canteen Meal Portions and Estimated Energy Intake Using a Single Image},
+  author  = {Fan, Zhaorui and Qi, Junxuan and Wang, Liwen and Wu, Ting and Ye, Qianhong and Jin, Zhe and Chen, Guoxun and Dong, Xingbo},
   journal = {Food Science and Human Wellness},
-  year    = {2026}
+  year    = {2026},
+  note    = {Accepted, SCI Q1 / CAS Q1 Top}
 }
 ```
